@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="O açaí mais cremoso de Itacibá, Cariacica - ES. Peça o seu Mamute recheado de energia e sabor. Perfeito para pós-treino, crossfit e momentos em família!">
+    <meta name="keywords" content="açaí, Itacibá, Cariacica, Mamute Itacibá, açaí fitness, crossfit, delivery açaí, Espírito Santo">
+    
+    <meta property="og:title" content="Mamute Itacibá | O Açaí Mais Cremoso de Cariacica">
+    <meta property="og:description" content="Sua dose diária de cremosidade, sabor e energia pura. Peça agora pelo WhatsApp!">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:type" content="website">
+
+    <title>Mamute Itacibá | O Açaí Mais Cremoso de Cariacica - ES</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. VARIÁVEIS & CONFIGURAÇÕES GERAIS
+           ========================================================================== */
+        :root {
+            --purple: #69156d;
+            --green: #7cad0f;
+            --yellow: #ff931e;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --text-dark: #240426;
+            --text-muted: #555555;
+            --overlay: rgba(24, 3, 26, 0.75);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --shadow: 0 10px 30px rgba(105, 21, 109, 0.08);
+            --shadow-hover: 0 15px 35px rgba(105, 21, 109, 0.18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        section {
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Títulos Globais */
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--purple);
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .section-title span {
+            color: var(--yellow);
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+
+        .btn-green {
+            background-color: var(--green);
+            color: var(--white);
+            box-shadow: 0 6px 20px rgba(124, 173, 15, 0.3);
+        }
+
+        .btn-green:hover {
+            background-color: #6a940c;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(124, 173, 15, 0.45);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--purple);
+            transform: translateY(-3px);
+        }
+
+        /* Animações de Scroll (Fade In Up) */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           2. HEADER FIXO & NAVEGAÇÃO
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--purple);
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--purple);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--purple);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            padding: 10px 24px;
+            font-size: 0.85rem;
+        }
+
+        /* Menu Hamburguer (Mobile) */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background-color: var(--purple);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        /* ==========================================================================
+           3. SEÇÃO 01 - HERO
+           ========================================================================== */
+        #home {
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--overlay);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+        }
+
+        .hero-headline {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            line-height: 1;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+
+        .hero-headline span {
+            color: var(--yellow);
+        }
+
+        .hero-subheadline {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            font-weight: 400;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Indicador Animado de Scroll */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .scroll-indicator:hover {
+            opacity: 1;
+        }
+
+        .scroll-indicator i {
+            animation: bounce 2s infinite;
+            font-size: 1.2rem;
+            color: var(--yellow);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+
+        /* ==========================================================================
+           4. SEÇÃO 02 - DIFERENCIAIS
+           ========================================================================== */
+        #diferenciais {
+            background-color: var(--white);
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card-diferencial {
+            background-color: var(--light-gray);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .card-diferencial:hover {
+            transform: translateY(-10px);
+            background-color: var(--white);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(105, 21, 109, 0.1);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(105, 21, 109, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            transition: var(--transition);
+        }
+
+        .card-diferencial:hover .icon-box {
+            background-color: var(--purple);
+        }
+
+        .icon-box i {
+            font-size: 1.8rem;
+            color: var(--purple);
+            transition: var(--transition);
+        }
+
+        .card-diferencial:hover .icon-box i {
+            color: var(--white);
+        }
+
+        .card-diferencial h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--text-dark);
+        }
+
+        .card-diferencial p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           5. SEÇÃO 03 - CARDÁPIO
+           ========================================================================== */
+        #cardapio {
+            background-color: var(--light-gray);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .card-produto {
+            background-color: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-produto:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-img-box {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card-produto:hover .product-img-box img {
+            transform: scale(1.08);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--yellow);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 6px 14px;
+            border-radius: 30px;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-info h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--purple);
+        }
+
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 0.8rem;
+        }
+
+        /* ==========================================================================
+           6. SEÇÃO 04 - MONTE DO SEU JEITO
+           ========================================================================== */
+        #monte-seu-acai {
+            background-color: var(--white);
+        }
+
+        .step-card {
+            background-color: var(--white);
+            padding: 40px 24px;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .step-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: scale(1.02);
+        }
+
+        .step-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: rgba(105, 21, 109, 0.12);
+            position: absolute;
+            top: 10px;
+            right: 24px;
+            line-height: 1;
+            transition: var(--transition);
+        }
+
+        .step-card:hover .step-number {
+            color: rgba(255, 147, 30, 0.25);
+            transform: scale(1.1);
+        }
+
+        .step-card i {
+            font-size: 2.2rem;
+            color: var(--yellow);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .step-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           7. SEÇÃO 05 - SOBRE A MAMUTE ITACIBÁ
+           ========================================================================== */
+        #sobre {
+            background-color: var(--light-gray);
+        }
+
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Galeria Estilo Pinterest */
+        .gallery-pinterest {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item.vertical {
+            grid-row: span 2;
+            height: 440px;
+        }
+
+        .gallery-item.square {
+            height: 210px;
+        }
+
+        /* ==========================================================================
+           8. SEÇÃO 06 - DEPOIMENTOS
+           ========================================================================== */
+        #depoimentos {
+            background-color: var(--white);
+        }
+
+        .card-depoimento {
+            background-color: var(--light-gray);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card-depoimento:hover {
+            background-color: var(--white);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stars {
+            color: var(--yellow);
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+
+        .comment {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 24px;
+            min-height: 70px;
+        }
+
+        .client-profile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 16px;
+        }
+
+        .client-info h4 {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .client-info span {
+            font-size: 0.8rem;
+            color: var(--purple);
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           9. SEÇÃO 07 - LOCALIZAÇÃO
+           ========================================================================== */
+        #localizacao {
+            background-color: var(--light-gray);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .loc-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 10px;
+        }
+
+        .loc-info .city {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .loc-details {
+            list-style: none;
+            margin-bottom: 35px;
+        }
+
+        .loc-details li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .loc-details li i {
+            color: var(--yellow);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .map-box {
+            width: 100%;
+            height: 400px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ==========================================================================
+           10. SEÇÃO 08 - CTA FINAL
+           ========================================================================== */
+        .cta-final {
+            background-color: var(--purple);
+            color: var(--white);
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .cta-final .container {
+            max-width: 800px;
+        }
+
+        .cta-final h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            letter-spacing: 2px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .cta-final h2 span {
+            color: var(--yellow);
+        }
+
+        .cta-final p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cta-final .btn-green {
+            padding: 20px 45px;
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================================================
+           11. SEÇÃO 09 - RODAPÉ
+           ========================================================================== */
+        footer {
+            background-color: #17031a;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 70px 20px 30px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .footer-box h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--yellow);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background-color: var(--purple);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.8rem;
+        }
+
+        /* ==========================================================================
+           12. BOTÃO FLUTUANTE WHATSAPP
+           ========================================================================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background-color: #25d366;
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+            background-color: #20ba5a;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* ==========================================================================
+           13. RESPONSIVIDADE
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .about-layout, .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .about-text h2 { text-align: center; }
+            .about-text p { text-align: center; }
+            .about-cta { text-align: center; }
+            .gallery-pinterest { max-width: 500px; margin: 0 auto; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 70px 20px; }
+            .menu-toggle { display: flex; }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 40px 20px;
+                gap: 25px;
+                transition: 0.4s ease-in-out;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            }
+
+            .nav-menu.active { left: 0; }
+            .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+            .hero-buttons { flex-direction: column; width: 100%; max-width: 320px; margin: 0 auto; }
+            .btn { width: 100%; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 55px; height: 55px; font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-ice-cream"></i> MAMUTE <span>ITACIBÁ</span>
+            </a>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Início</a></li>
+                <li><a href="#cardapio" class="nav-link">Cardápio</a></li>
+                <li><a href="#monte-seu-acai" class="nav-link">Monte Seu Açaí</a></li>
+                <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
+                <li><a href="#localizacao" class="nav-link">Localização</a></li>
+                <li><a href="https://wa.me/5527999837994" target="_blank" rel="noopener noreferrer" class="btn btn-green nav-btn">Pedir Agora</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="hero-content">
+            <h1 class="hero-headline">O Açaí Mais <span>Cremoso</span> de Itacibá</h1>
+            <p class="hero-subheadline">Sua dose diária de sabor, energia e refrescância. Perfeito para abastecer sua rotina fitness, seus treinos pesados ou para curtir uma sobremesa inesquecível em família.</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/5527999837994" target="_blank" rel="noopener noreferrer" class="btn btn-green">
+                    <i class="fa-brands fa-whatsapp"></i> Pedir pelo WhatsApp
+                </a>
+                <a href="#cardapio" class="btn btn-outline">Ver Cardápio</a>
+            </div>
+        </div>
+        <a href="#diferenciais" class="scroll-indicator">
+            <span>Explore Mais</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <section id="diferenciais" class="fade-up">
+        <div class="container">
+            <h2 class="section-title">Por Que Escolher a <span>Mamute Itacibá</span>?</h2>
+            
+            <div class="grid-4">
+                <div class="card-diferencial">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-snowflake"></i>
+                    </div>
+                    <h3>Açaí Cremoso</h3>
+                    <p>Textura artesanal aveludada, batido na consistência perfeita e totalmente livre de cristais de gelo.</p>
+                </div>
+
+                <div class="card-diferencial">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3>Ingredientes Selecionados</h3>
+                    <p>Frutas frescas cortadas no dia e acompanhamentos das melhores marcas para garantir altíssima qualidade.</p>
+                </div>
+
+                <div class="card-diferencial">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>Combinações Únicas</h3>
+                    <p>Total liberdade para personalizar seu copo com os toppings premium que você mais ama.</p>
+                </div>
+
+                <div class="card-diferencial">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3>Entrega Super Rápida</h3>
+                    <p>Logística ágil em Itacibá e arredores para o seu açaí chegar impecável e super congelado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cardapio" class="fade-up">
+        <div class="container">
+            <h2 class="section-title">Os Queridinhos dos <span>Clientes</span></h2>
+            
+            <div class="grid-3">
+                <div class="card-produto">
+                    <div class="product-img-box">
+                        <span class="product-badge">Clássico</span>
+                        <img src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=600&q=80" alt="Açaí Tradicional 300ml" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Açaí Tradicional 300ml</h3>
+                        <p>O tamanho perfeito para matar sua vontade a qualquer hora do dia. Super cremoso e com energia garantida.</p>
+                        <div class="product-footer">
+                            <span class="product-price">R$ 16,00</span>
+                            <a href="https://wa.me/5527999837994" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">Pedir</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-produto">
+                    <div class="product-img-box">
+                        <span class="product-badge">Mais Pedido</span>
+                        <img src="https://images.unsplash.com/photo-1628557118391-56cd6032d964?auto=format&fit=crop&w=600&q=80" alt="Açaí Tradicional 500ml" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Açaí Tradicional 500ml</h3>
+                        <p>O favorito dos amantes de açaí. Excelente opção para compartilhar ou garantir aquele lanche caprichado.</p>
+                        <div class="product-footer">
+                            <span class="product-price">R$ 22,00</span>
+                            <a href="https://wa.me/5527999837994" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">Pedir</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-produto">
+                    <div class="product-img-box">
+                        <span class="product-badge">Premium</span>
+                        <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&w=600&q=80" alt="Açaí Especial Supremo" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Açaí Especial Supremo</h3>
+                        <p>Uma explosão gourmet: açaí cremoso, Nutella original, pedaços de morango fresco, leite em pó e calda belga.</p>
+                        <div class="product-footer">
+                            <span class="product-price">R$ 28,00</span>
+                            <a href="https://wa.me/5527999837994" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">Pedir</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-produto">
+                    <div class="product-img-box">
+                        <span class="product-badge">Saudável</span>
+                        <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=600&q=80" alt="Açaí Zero Açúcar" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Açaí Zero Açúcar</h3>
+                        <p>A fórmula perfeita para quem quer se refrescar mantendo o foco. Todo o sabor do puro açaí, sem açúcar adicionado.</p>
+                        <div class="product-footer">
+                            <span class="product-price">R$ 20,00</span>
+                            <a href="https://wa.me/5527999837994" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">Pedir</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-produto">
+                    <div class="product-img-box">
+                        <span class="product-badge">Fitness</span>
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80" alt="Açaí Fit Whey" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Açaí Fit Whey</h3>
+                        <p>O combustível ideal dos atletas. Potencializado com Whey Protein isolado, banana fatiada e granola artesanal.</p>
+                        <div class="product-footer">
+                            <span class="product-price">R$ 26,00</span>
+                            <a href="https://wa.me/5527999837994" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">Pedir</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-produto">
+                    <div class="product-img-box">
+                        <span class="product-badge">Família</span>
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Barca Gigante Mamute" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3>Barca Gigante Mamute</h3>
+                        <p>Para quem não economiza na felicidade. Uma mega barca recheada de cremosidade, frutas e toppings à sua escolha.</p>
+                        <div class="product-footer">
+                            <span class="product-price">R$ 45,00</span>
+                            <a href="https://wa.me/5527999837994" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">Pedir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="monte-seu-acai" class="fade-up">
+        <div class="container">
+            <h2 class="section-title">Monte seu Açaí <span>Perfeito</span></h2>
+            
+            <div class="grid-4">
+                <div class="step-card">
+                    <span class="step-number">01</span>
+                    <i class="fa-solid fa-cup-straw"></i>
+                    <h3>Escolha o Tamanho</h3>
+                    <p>Escolha a base ideal para sua fome: copos de 300ml a 1 Litro ou nossa famosa Barca Gigante.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">02</span>
+                    <i class="fa-solid fa-apple-whole"></i>
+                    <h3>Escolha as Frutas</h3>
+                    <p>Adicione frescor com morango, banana, kiwi, manga ou outras opções frescas do dia.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">03</span>
+                    <i class="fa-solid fa-cookie"></i>
+                    <h3>Adicione os Toppings</h3>
+                    <p>Deixe crocante e saboroso: leite em pó premium, Nutella, granola crocante, paçoca ou M&Ms.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">04</span>
+                    <i class="fa-solid fa-spoon"></i>
+                    <h3>Finalize com a Calda</h3>
+                    <p>Feche com chave de ouro escolhendo leite condensado, mel puro, chocolate ou morango.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="fade-up">
+        <div class="container about-layout">
+            <div class="about-text">
+                <h2 class="section-title">Nossa <span>História</span></h2>
+                <p>Nascida no coração de Cariacica, a <strong>Mamute Itacibá</strong> surgiu com uma missão clara: revolucionar a experiência de consumir açaí na nossa região. Não somos apenas mais uma açaiteria; somos o ponto de encontro de quem busca alta performance, energia para os treinos diários e momentos de descontração e lazer em família.</p>
+                <p>Nosso grande diferencial está no rigoroso padrão de qualidade. Trabalhamos exclusivamente com polpa pura selecionada e um processo de batimento artesanal exclusivo que confere a consistência aveludada do Mamute, a mais elogiada de Itacibá.</p>
+                <div class="about-cta" style="margin-top: 30px;">
+                    <a href="https://wa.me/5527999837994" target="_blank" rel="noopener noreferrer" class="btn btn-green">Conheça Nosso Sabor</a>
+                </div>
+            </div>
+
+            <div class="gallery-pinterest">
+                <div class="gallery-item vertical">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&h=900&q=80" alt="Ambiente Moderno" loading="lazy">
+                </div>
+                <div class="gallery-item square">
+                    <img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=600&h=600&q=80" alt="Morangos Frescos" loading="lazy">
+                </div>
+                <div class="gallery-item square">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&h=600&q=80" alt="Toppings Premium" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="depoimentos" class="fade-up">
+        <div class="container">
+            <h2 class="section-title">O que dizem nossos <span>Clientes</span></h2>
+            
+            <div class="grid-4">
+                <div class="card-depoimento">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="comment">"Melhor açaí pós-treino de Cariacica! A cremosidade é absurda e o açaí Fit Whey com banana me salva depois do Crossfit."</p>
+                    <div class="client-profile">
+                        <div class="client-info">
+                            <h4>Mateus Ramos</h4>
+                            <span>Itacibá, Cariacica</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-depoimento">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="comment">"Peço a barca nos finais de semana para comer com as crianças. As frutas vêm sempre fresquinhas e a entrega é super rápida!"</p>
+                    <div class="client-profile">
+                        <div class="client-info">
+                            <h4>Amanda Costa</h4>
+                            <span>Santana, Cariacica</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-depoimento">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="comment">"O Açaí Supremo é sensacional, Nutella de verdade e super bem recheado. Atendimento dez no WhatsApp."</p>
+                    <div class="client-profile">
+                        <div class="client-info">
+                            <h4>Letícia Souza</h4>
+                            <span>Alto Lage, Cariacica</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-depoimento">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="comment">"Finalmente um açaí zero açúcar que é cremoso de verdade e não tem aquele gosto artificial. Sou fã número um!"</p>
+                    <div class="client-profile">
+                        <div class="client-info">
+                            <h4>Thiago Neves</h4>
+                            <span>Campo Grande, Cariacica</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="localizacao" class="fade-up">
+        <div class="container grid-2">
+            <div class="loc-info">
+                <h3>Mamute Itacibá</h3>
+                <p class="city">Cariacica - ES</p>
+                
+                <ul class="loc-details">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Bairro Itacibá, Cariacica - ES (Próximo às principais academias do bairro).</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-clock"></i>
+                        <span><strong>Horário de Funcionamento:</strong><br>Todos os dias, das 13h às 22h.</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-truck"></i>
+                        <span>Entregas rápidas na região com o açaí ultracongelado.</span>
+                    </li>
+                </ul>
+
+                <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-green">
+                    <i class="fa-solid fa-route"></i> Traçar Rota
+                </a>
+            </div>
+
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14969.57850893049!2d-40.3865611!3d-20.3046187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xbb603612fb8eb3%3A0x7d6f5fbfbbdae996!2sItacib%C3%A1%2C%20Cariacica%20-%20ES!5e0!3m2!1spt-BR!2sbr!4v1710000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-final">
+        <div class="container fade-up">
+            <h2>Sinta a <span>Cremosidade</span>, Vivencie o <span>Sabor</span> e Desperte sua <span>Energia</span>!</h2>
+            <p>Não passe vontade sozinho. Monte o seu copo perfeito agora mesmo e receba direto no conforto da sua casa ou trabalho.</p>
+            <a href="https://wa.me/5527999837994" target="_blank" rel="noopener noreferrer" class="btn btn-green">
+                <i class="fa-brands fa-whatsapp"></i> PEDIR AGORA NO WHATSAPP
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <i class="fa-solid fa-ice-cream"></i> MAMUTE <span>ITACIBÁ</span>
+                </a>
+                <p>O ponto perfeito entre a alta performance e o sabor inigualável do verdadeiro açaí artesanal em Cariacica.</p>
+            </div>
+
+            <div class="footer-box">
+                <h4>Links Rápidos</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#cardapio">Cardápio</a></li>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#localizacao">Localização</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-box">
+                <h4>Redes Sociais</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://wa.me/5527999837994" target="_blank" rel="noopener noreferrer" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Mamute Itacibá - Todos os direitos reservados. Desenvolvido com foco em alta conversão.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5527999837994" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Pedir açaí pelo WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Menu Mobile Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.querySelector('.nav-menu');
+
+        mobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Efeito Header Opaque ao fazer scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Link Ativo na Navegação com base no Scroll
+        const sections = document.querySelectorAll('section, header, footer');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Intersection Observer para Efeito Animado Fade-Up
+        const fadeUpElements = document.querySelectorAll('.fade-up');
+        
+        const appearanceOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearanceObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Executa apenas uma vez ao rolar
+                }
+            });
+        }, appearanceOptions);
+
+        fadeUpElements.forEach(element => {
+            appearanceObserver.observe(element);
+        });
+    </script>
+</body>
+</html>
